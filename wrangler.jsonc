@@ -1,0 +1,14 @@
+{
+  // Cloudflare "Workers & Pages" deployment. The name must match your project name in the Cloudflare dashboard.
+  "name": "orvexainnovations2",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-01-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+}

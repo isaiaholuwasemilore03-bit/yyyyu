@@ -1,0 +1,20 @@
+{
+  "name": "orvexa-innovations-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Corporate website for ORVEXA INNOVATIONS — Building What's Next.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');const need=['scripts/build.mjs','scripts/lib/util.mjs','scripts/pages/home.mjs','src/css/styles.css','src/js/main.js','src/assets/logo','content/site.json','lib/contact-core.js','functions/api/contact.js','worker/index.js','wrangler.jsonc'];const miss=need.filter(f=>!fs.existsSync(f));if(miss.length){console.error('\\nUPLOAD INCOMPLETE - these files/folders are missing from the repository root:\\n  '+miss.join('\\n  ')+'\\nUpload the FULL contents of the ZIP (all folders, not just the root files) and redeploy.\\n');process.exit(1)}\" && node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "npm run build && node scripts/check.mjs",
+    "optimize-images": "node scripts/optimize-images.mjs"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.0"
+  }
+}
