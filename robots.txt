@@ -1,0 +1,3 @@
+# Preview mode: indexing is OFF. Set "indexing": true in content/site.json (or ALLOW_INDEXING=true) when you go live.
+User-agent: *
+Disallow: /
